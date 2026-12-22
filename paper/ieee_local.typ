@@ -8,7 +8,7 @@
   orcid: "",
   repo-url: "",
   license-label: "CC-BY-4.0",
-  preprint-status: "Preliminary Preprint · v0.9.0-pre · December 22, 2026",
+  preprint-status: "Preliminary Preprint · v1.0.0 · December 22, 2026",
   abstract: [],
   index-terms: (),
   bibliography-file: none,

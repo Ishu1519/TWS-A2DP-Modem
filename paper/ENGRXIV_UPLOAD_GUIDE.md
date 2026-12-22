@@ -38,7 +38,7 @@ bluetooth-a2dp, sbc-codec, 3-fsk, goertzel, embedded-dsp, e-waste-upcycling, ope
 - **Code / Hardware Licenses (in repo):** MIT (`LICENSE`), CERN-OHL-P-2.0 (`LICENSE-HARDWARE`), CC-BY-4.0 (`LICENSE-DOCS`)
 - **Conflict of Interest Statement:** `None` (the author declares no competing financial or personal interests.)
 - **Funding:** `No external funding received.`
-- **Preprint Status Reminder:** Unrefereed preliminary preprint (`v0.9.0-pre` until `v1.0.0` benchmark CSVs are added).
+- **Preprint Status Reminder:** Unrefereed preliminary preprint (`v1.0.0` initial archival snapshot; follow-on benchmark CSVs planned for a future release).
 
 ---
 
@@ -52,7 +52,7 @@ bluetooth-a2dp, sbc-codec, 3-fsk, goertzel, embedded-dsp, e-waste-upcycling, ope
 
 ### Step 2: Tag & Release `v1.0.0` (Only After Benchmark CSVs Are Ready)
 1. Complete the planned follow-on benchmark CSVs (or decide to archive the preliminary snapshot).
-2. Update `version` in `CITATION.cff` from `"0.9.0-pre"` to `"1.0.0"`, commit, and push to `main`.
+2. Confirm `version` in `CITATION.cff` is `"1.0.0"` (already set; bump for future benchmark CSV releases) and ensure changes are pushed to `main`.
 3. Create and publish a GitHub Release tagged **`v1.0.0`** (do **not** tag a draft—Zenodo mints DOIs only on published releases).
 4. Return to Zenodo → **GitHub** and copy the minted **Concept DOI** and **Version DOI** for `v1.0.0`.
 5. Update `paper/refs.bib` (`jaiswal2026twsmodem`), `paper/main.typ` Section VIII, and `README.md` with the Zenodo DOI, then rebuild `paper/TWS-A2DP-Modem-Preprint.pdf` if desired.
