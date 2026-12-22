@@ -11,6 +11,7 @@ repository-code: "https://github.com/Ishu1519/TWS-A2DP-Modem"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-22"
+doi: 10.5281/zenodo.25541404
 keywords:
   - bluetooth-a2dp
   - sbc-codec

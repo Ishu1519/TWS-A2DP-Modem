@@ -18,6 +18,7 @@ TWS-A2DP-Modem: Repurposing Salvaged Bluetooth Earbuds as One-Way Wireless Data 
 - **Affiliation:** `Independent Researcher`
 - **ORCID:** `0009-0006-4505-3263` (`https://orcid.org/0009-0006-4505-3263`)
 - **Repository:** `https://github.com/Ishu1519/TWS-A2DP-Modem`
+- **Zenodo Version DOI (`v1.0.0`):** `10.5281/zenodo.25541404` (`https://doi.org/10.5281/zenodo.25541404`)
 
 ### Abstract (Plain Text)
 ```text
@@ -54,8 +55,8 @@ bluetooth-a2dp, sbc-codec, 3-fsk, goertzel, embedded-dsp, e-waste-upcycling, ope
 1. Complete the planned follow-on benchmark CSVs (or decide to archive the preliminary snapshot).
 2. Confirm `version` in `CITATION.cff` is `"1.0.0"` (already set; bump for future benchmark CSV releases) and ensure changes are pushed to `main`.
 3. Create and publish a GitHub Release tagged **`v1.0.0`** (do **not** tag a draft—Zenodo mints DOIs only on published releases).
-4. Return to Zenodo → **GitHub** and copy the minted **Concept DOI** and **Version DOI** for `v1.0.0`.
-5. Update `paper/refs.bib` (`jaiswal2026twsmodem`), `paper/main.typ` Section VIII, and `README.md` with the Zenodo DOI, then rebuild `paper/TWS-A2DP-Modem-Preprint.pdf` if desired.
+4. Return to Zenodo → **GitHub** and confirm the minted Version DOI (`10.5281/zenodo.25541404`, `https://doi.org/10.5281/zenodo.25541404`) for `v1.0.0`.
+5. `paper/refs.bib` (`jaiswal2026twsmodem`), `paper/main.typ` Section VIII, `CITATION.cff`, `README.md`, and `paper/TWS-A2DP-Modem-Preprint.pdf` have already been stamped with `10.5281/zenodo.25541404`.
 
 ### Step 3: Upload Preprint PDF to engrXiv (Backup: OSF Preprints)
 1. Sign in at `https://engrxiv.org` (submission dashboard) and start a **New Submission**.
@@ -63,7 +64,7 @@ bluetooth-a2dp, sbc-codec, 3-fsk, goertzel, embedded-dsp, e-waste-upcycling, ope
 3. Paste the Title, Abstract, Keywords, License (`CC-BY-4.0`), Author (`Ishant Jaiswal`), Affiliation (`Independent Researcher`), ORCID (`0009-0006-4505-3263`), and Conflict of Interest (`None`) from Section 1 above.
 4. In the **Comments / Related Materials / Data Availability** field, include:
    ```text
-   Source code, firmware, hardware notes, and figure-generation scripts: https://github.com/Ishu1519/TWS-A2DP-Modem (MIT / CERN-OHL-P-2.0 / CC-BY-4.0). Preliminary unrefereed proof-of-concept note; Zenodo DOI will be linked upon v1.0.0 archival release.
+   Source code, firmware, hardware notes, and figure-generation scripts: https://github.com/Ishu1519/TWS-A2DP-Modem (MIT / CERN-OHL-P-2.0 / CC-BY-4.0). Zenodo archival release v1.0.0 DOI: 10.5281/zenodo.25541404 (https://doi.org/10.5281/zenodo.25541404). Preliminary unrefereed proof-of-concept note.
    ```
 5. Preview the rendered metadata and PDF, acknowledge that engrXiv posts unrefereed preprints, and submit.
 6. **Backup Option:** If engrXiv moderation delays or rejects a preliminary note, upload the exact same PDF and metadata to **OSF Preprints** (`https://osf.io/preprints/`, selecting *Engineering* and `CC-BY-4.0`), which immediately issues a citable DOI.

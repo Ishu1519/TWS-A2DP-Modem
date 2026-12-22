@@ -4,6 +4,7 @@
 [![Platform: ESP32](https://img.shields.io/badge/Platform-ESP32%20(Reference)-orange.svg)](firmware/)
 [![Platform: Arduino Uno](https://img.shields.io/badge/Platform-Arduino%20Uno%20(Verified)-blue.svg)](receivers/arduino-uno/)
 [![Python: 3.8+](https://img.shields.io/badge/Python-3.8%2B-brightgreen.svg)](pc/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25541404.svg)](https://doi.org/10.5281/zenodo.25541404)
 
 > **The project uses a TWS earbud as a Bluetooth A2DP front-end so that a low-cost MCU without native Bluetooth can receive wireless data through its analog audio output.**
 
