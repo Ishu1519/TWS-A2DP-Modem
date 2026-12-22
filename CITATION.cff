@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+title: "TWS-A2DP-Modem: Repurposing Discarded TWS Earbuds as Bluetooth A2DP Data Front-Ends"
+message: "If you use this software, firmware, or hardware documentation, please cite it using the metadata from this file."
+authors:
+  - given-names: "Ishant"
+    family-names: "Jaiswal"
+    orcid: "https://orcid.org/0009-0006-4505-3263"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/Ishu1519/TWS-A2DP-Modem"
+license: MIT
+version: "0.9.0-pre" # Bump to "1.0.0" at release once benchmark CSVs are added
+date-released: "2026-12-22"
+keywords:
+  - bluetooth-a2dp
+  - sbc-codec
+  - 3-fsk
+  - goertzel
+  - embedded-dsp
+  - e-waste-upcycling
+  - open-hardware

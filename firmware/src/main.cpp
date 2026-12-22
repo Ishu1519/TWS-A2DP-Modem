@@ -6,7 +6,8 @@
  * of a Bluetooth A2DP receiver (e.g. repurposed TWS earbud) into framed data packets.
  * 
  * Hardware Signal Chain:
- * PC/Phone -> BT A2DP -> TWS SPK1 -> 10k/10k Divider -> ESP32 GPIO34 (ADC1_CH6)
+ * PC/Phone -> BT A2DP -> TWS SPK1 -> 10 kOhm pulldown (legacy bench wiring) -> ESP32 GPIO34 (ADC1_CH6)
+ * (For ESD/unpowered safety, see the recommended 5-component passive AFE in SECURITY.md.)
  * 
  * Demodulator Architecture:
  * - Sampling: Paced ADC at ~5.8 kHz (172 us per sample)

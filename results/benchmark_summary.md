@@ -17,7 +17,7 @@ This document presents empirical test data and performance benchmarks recorded d
 | **Tone Separation (Linear Power)**| $> 1,000:1$ isolation | **$> 500:1$ isolation ($< 0.2\%$ cross-talk)** |
 | **Symbol Duration** | $140\text{ ms}$ ($120\text{ ms}$ tone + $20\text{ ms}$ gap) | **$320\text{ ms}$ ($180\text{ ms}$ tone + $140\text{ ms}$ gap)** |
 | **Packet Validation Test Suite** | 4/4 passed (100%) | **4/4 passed (100%)** |
-| **Long-Run Packet Success Rate** | > 95% sustained PER | **100% (0 missed, 0 false triggers, 0 CRC errors)** |
+| **Long-Run Packet Success Rate** | > 95% PDR (< 5% PER) | **100% (0 missed, 0 false triggers, 0 CRC errors)** |
 | **Program Flash Usage** | 275,857 bytes (21.0%) | **5,500 bytes (17.0%)** |
 | **RAM Usage** | 22,768 bytes (6.9%) | **586 bytes (28.6%)** |
 | **Dynamic Memory (Heap)** | Minimal FreeRTOS tasks | **0 bytes (100% static allocation)** |

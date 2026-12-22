@@ -12,7 +12,7 @@ This document summarizes empirical tests comparing the popular [GGWave](https://
 | **Frequencies** | 16–32 tones ($1.5\text{ kHz} - 4.5\text{ kHz}$) | 3 orthogonal tones ($700\text{ Hz}$, $1100\text{ Hz}$, $1700\text{ Hz}$) |
 | **Channel Tested** | PC -> Bluetooth A2DP -> TWS -> ADC | PC -> Bluetooth A2DP -> TWS -> ADC |
 | **Sync Acquisition** | Intermittent ($\approx 50\% - 70\%$) | Reliable ($> 98\%$) |
-| **Full Payload Decoding** | Failed / High Error Rate ($< 20\%$) | Highly Reliable ($> 95\%$) |
+| **Full Payload Decoding** | Failed ($< 20\%$ decode success rate / $> 80\%$ PER) | Highly Reliable ($> 95\%$) |
 | **MCU Memory & CPU** | High (Requires full FFT + complex state tracking) | Low (< 5 KB RAM, light Goertzel filter bank) |
 | **A2DP Codec Tolerance** | Sensitive to SBC subband phase distortion | High tolerance to SBC/AAC compression |
 

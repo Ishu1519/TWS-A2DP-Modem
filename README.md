@@ -55,14 +55,14 @@ The project distinguishes between reference development, verified production por
 1. **ESP32 — Reference Receiver**
    - **Role**: Initial engineering and characterization platform.
    - **Hardware**: 32-bit Xtensa Dual-Core @ 240 MHz, ADC1_CH6 (GPIO 34).
-   - **Sampling Rate**: $pprox 5,814	ext{ Hz}$ (paced free-running ADC loop).
+   - **Sampling Rate**: $\approx 5,814\text{ Hz}$ (paced free-running ADC loop).
    - **Firmware**: PlatformIO C++ implementation in [`firmware/`](firmware/).
-   - **Status**: **Verified** (sustained $>95\%$ PER benchmarked).
+   - **Status**: **Verified** (sustained $>95\%$ PDR ($<5\%$ PER) benchmarked).
 
 2. **Arduino Uno — Non-Bluetooth Receiver (Verified)**
    - **Role**: Proof of non-Bluetooth MCU compatibility on legacy 8-bit silicon.
    - **Hardware**: 8-bit Microchip ATmega328P @ 16 MHz, 10-bit ADC (Pin A0).
-   - **Sampling Rate**: $pprox 9,614	ext{ Hz}$ (deterministic ADC loop).
+   - **Sampling Rate**: $\approx 9,614\text{ Hz}$ (deterministic ADC loop).
    - **Resource Footprint**: ~5,500 bytes Flash (17%), ~586 bytes SRAM (28%), 0 heap allocations.
    - **Packet Results**: **4/4 packets verified (100% success rate, 0 missed packets, 0 CRC errors, 0 false triggers)** for `HELLO`, `PING`, `STATUS?`, and `RELAY=1`.
    - **Firmware**: Clean standalone sketches in [`receivers/arduino-uno/`](receivers/arduino-uno/).
@@ -81,16 +81,26 @@ To overcome severe non-linear distortion, codec compression artifacts, and acous
 | Symbol | Carrier Frequency | Harmonic Relationship & Rationale |
 | :---: | :---: | :--- |
 | **0** | **700 Hz** | Base frequency; comfortably above earbud high-pass bass roll-off. |
-| **1** | **1100 Hz** | Non-harmonic ($1.57 	imes f_0$); immune to 2nd/3rd harmonics. |
-| **2** | **1700 Hz** | Non-harmonic ($2.43 	imes f_0$); Preamble Sync, Carrier, End Marker. |
+| **1** | **1100 Hz** | Non-harmonic ($1.57 \times f_0$); immune to 2nd/3rd harmonics. |
+| **2** | **1700 Hz** | Non-harmonic ($2.43 \times f_0$); Preamble Sync, Carrier, End Marker. |
 
 ### Modulation & Timing Parameters
-- **Trit Encoding**: Base-3 ternary representation (each 8-bit byte is split into two 4-bit nibbles; each nibble is encoded into 3 trits $
-ightarrow$ **6 trits per byte**).
-- **Tone Duration**: $180	ext{ ms}$ (active audio burst with 5 ms Hann windowing).
-- **Guard Gap**: $140	ext{ ms}$ (silence interval preventing inter-symbol interference and codec ring-down).
-- **Symbol Period ($T_{	ext{sym}}$)**: $320	ext{ ms}$ ($pprox 3.125	ext{ baud}$).
-- **Effective Bitrate**: $pprox 3.2 - 4.5	ext{ bps}$ net payload throughput including framing.
+- **Trit Encoding**: Base-3 ternary representation (each 8-bit byte is split into two 4-bit nibbles; each nibble is encoded into 3 trits $\rightarrow$ **6 trits per byte**).
+- **Arduino Uno Profile (`--profile uno`)**: $180\text{ ms}$ active tone + $140\text{ ms}$ guard gap = **$320\text{ ms/trit}$** ($3.125\text{ baud}$).
+- **ESP32 Profile (`--profile esp32`, default in `pc/modem_tx.py`)**: $120\text{ ms}$ active tone + $20\text{ ms}$ guard gap = **$140\text{ ms/trit}$** ($\approx 7.14\text{ baud}$).
+- **Windowing**: 5 ms Hann fade on symbol edges (`pc/audio_modem.py`).
+
+### Frame Duration & Net Payload Bitrate
+Calculated from `N_trits = 19 + 6L` (6 preamble + 6 length + `6L` payload + 6 CRC-8 + 1 end marker), excluding optional A2DP wake-up lead/trail carrier tones (`0.50 s` lead + `0.25 s` trail in `pc/modem_tx.py`):
+
+| Payload `L` (Bytes) | Trits | Uno (320 ms/trit) Time | Uno Net Bitrate | ESP32 (140 ms/trit) Time | ESP32 Net Bitrate |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 4 (`PING`) | 43 | 13.76 s | 2.33 bps | 6.02 s | 5.32 bps |
+| 5 (`HELLO`) | 49 | 15.68 s | 2.55 bps | 6.86 s | 5.83 bps |
+| 7 (`RELAY=1`) | 61 | 19.52 s | 2.87 bps | 8.54 s | 6.56 bps |
+| 16 | 115 | 36.80 s | 3.48 bps | 16.10 s | 7.95 bps |
+| 32 | 211 | 67.52 s | 3.79 bps | 29.54 s | 8.67 bps |
+| Asymptotic | 6L | — | 4.17 bps | — | 9.52 bps |
 
 ---
 
@@ -108,7 +118,7 @@ All transmissions use structured framing with hardware CRC validation:
 ```
 
 1. **Preamble Sync**: Fixed sequence `[2, 0, 1, 0, 1, 2]` locks symbol clock and establishes frame boundaries.
-2. **Length Field**: Unsigned 1-byte payload length ($1 \le L \le 32$ bytes).
+2. **Length Field**: Unsigned 1-byte payload length (`MAX_PAYLOAD_SIZE` is **32 bytes** on Arduino Uno due to SRAM constraints, and **64 bytes** on the ESP32 reference firmware and PC host).
 3. **Payload**: Arbitrary ASCII command strings (`HELLO`, `PING`, `STATUS?`, `RELAY=1`) or binary buffers.
 4. **CRC-8 Integrity**: CRC-8-CCITT (polynomial `0x07`, init `0x00`) detects bit or symbol corruption.
 5. **End Marker**: Single Symbol 2 burst confirming clean frame termination.
@@ -140,7 +150,7 @@ All transmissions use structured framing with hardware CRC validation:
 To ensure rigorous engineering integrity, the boundaries of this project are clearly defined:
 
 - **Target Capability**: This system is demonstrated to work on **many low-cost ADC-equipped MCUs with sufficient processing capability** (such as the 8-bit AVR ATmega328P and 32-bit Xtensa ESP32). It does not claim that *every* microcontroller will work out of the box.
-- **TWS Hardware Variations**: Earbuds differ in dynamic driver impedance, amplifier frequency response, and firmware AGC behavior. The tested frequencies ($700 - 1700	ext{ Hz}$) fall within the speech band of most consumer drivers, but performance may vary across models.
+- **TWS Hardware Variations**: Earbuds differ in dynamic driver impedance, amplifier frequency response, and firmware AGC behavior. The tested frequencies ($700 - 1700\text{ Hz}$) fall within the speech band of most consumer drivers, but performance may vary across models.
 - **Cost Trade-Off**: This project investigates repurposing ubiquitous, discarded consumer electronics as a hardware reuse experiment; it does not claim a repurposed earbud is cheaper than mass-manufactured dedicated BLE modules for commercial production.
 - **Protocol Profile**: Operates strictly as a one-way acoustic/electrical data channel over standard Bluetooth A2DP audio profiles. It does not provide bidirectional communication or Bluetooth Serial Port Profile (SPP) emulation.
 - **Empirical Nature**: Validation on the Arduino Uno demonstrates portability beyond the ESP32 reference platform, but does not imply universal reliability across all acoustic or noisy electrical environments.
@@ -245,10 +255,10 @@ python pc/modem_tx.py "HELLO" -d <DEVICE_INDEX> --profile uno
 | **Architecture** | 32-bit Xtensa Dual-Core @ 240 MHz | **8-bit AVR ATmega328P @ 16 MHz** | 32-bit RISC-V @ 48 MHz |
 | **Native Wireless** | Wi-Fi / Bluetooth onboard | **None (Non-Bluetooth)** | **None (Non-Bluetooth)** |
 | **Target Role** | Engineering Characterization | **Verified Non-Bluetooth Port** | Ultra-Low-Cost Deployment |
-| **Sampling Rate ($F_s$)**| $pprox 5,814	ext{ Hz}$ (paced) | **$pprox 9,614	ext{ Hz}$ (deterministic)** | $pprox 10,000	ext{ Hz}$ (timer ADC) |
-| **Flash Consumption** | 275 KB (21%) | **5.5 KB (17%)** | $< 8	ext{ KB}$ |
-| **SRAM Consumption** | 22.7 KB (6.9%) | **586 bytes (28.6%)** | $< 1	ext{ KB}$ |
-| **Packet Validation** | >95% sustained PER | **100% (4/4 test suite)** | **Planned / Unverified** |
+| **Sampling Rate ($F_s$)**| $\approx 5,814\text{ Hz}$ (paced) | **$\approx 9,614\text{ Hz}$ (deterministic)** | $\approx 10,000\text{ Hz}$ (timer ADC) |
+| **Flash Consumption** | 275 KB (21%) | **5.5 KB (17%)** | $< 8\text{ KB}$ |
+| **SRAM Consumption** | 22.7 KB (6.9%) | **586 bytes (28.6%)** | $< 1\text{ KB}$ |
+| **Packet Validation** | >95% sustained PDR (<5% PER) | **100% (4/4 test suite)** | **Planned / Unverified** |
 
 ---
 
@@ -264,4 +274,10 @@ python pc/modem_tx.py "HELLO" -d <DEVICE_INDEX> --profile uno
 
 ## 12. License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This repository uses component-specific open licenses:
+
+| Component | License | File |
+| :--- | :--- | :--- |
+| Code / Firmware (`firmware/`, `receivers/`, `pc/`) | **MIT** | [LICENSE](LICENSE) |
+| Hardware / Schematics (wiring & front-end designs) | **CERN-OHL-P-2.0** | [LICENSE-HARDWARE](LICENSE-HARDWARE) |
+| Docs / Data (`docs/`, `experiments/`, `results/`, `README.md`) | **CC-BY-4.0** | [LICENSE-DOCS](LICENSE-DOCS) |

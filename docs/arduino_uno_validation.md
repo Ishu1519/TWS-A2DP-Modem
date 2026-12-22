@@ -48,12 +48,12 @@ Validating the demodulator and packet framing on the Arduino Uno proves that:
 
 The Arduino Uno ADC was sampled in free-running evaluation blocks ($N = 160$ samples) using `micros()` timing:
 
-- **Clock Prescaler**: 128 (16 MHz / 128 = 125 kHz ADC clock, requiring 13 clock cycles $pprox 104\,\mu	ext{s}$ per conversion).
+- **Clock Prescaler**: 128 (16 MHz / 128 = 125 kHz ADC clock, requiring 13 clock cycles $\approx 104\,\mu\text{s}$ per conversion).
 - **Measured Sampling Rate ($F_s$)**: **`9,614 Hz`** (sustained across all test blocks).
 - **Timing Contrast**:
-  - **ESP32 Reference Implementation**: Sampled at $pprox 5,814	ext{ Hz}$ (paced by a microsecond software delay).
-  - **Arduino Uno Implementation**: Runs at native ADC hardware conversion speed ($pprox 9,614	ext{ Hz}$).
-- **Nyquist Margin**: $F_s / 2 pprox 4,807	ext{ Hz}$, providing $> 2.8	imes$ oversampling for the highest carrier tone ($1700	ext{ Hz}$) and $> 13.7$ samples per cycle at $700	ext{ Hz}$.
+  - **ESP32 Reference Implementation**: Sampled at $\approx 5,814\text{ Hz}$ (paced by a microsecond software delay).
+  - **Arduino Uno Implementation**: Runs at native ADC hardware conversion speed ($\approx 9,614\text{ Hz}$).
+- **Nyquist Margin**: $F_s / 2 \approx 4,807\text{ Hz}$, providing $> 2.8\times$ oversampling for the highest carrier tone ($1700\text{ Hz}$) and $> 13.7$ samples per cycle at $700\text{ Hz}$.
 
 ---
 
@@ -61,21 +61,21 @@ The Arduino Uno ADC was sampled in free-running evaluation blocks ($N = 160$ sam
 
 The physical layer uses three widely separated, non-harmonic tones to prevent inter-tone harmonic interference:
 
-$$	ext{Goertzel Coefficient: } 	ext{Coeff} = 2 \cos\left(rac{2\pi \cdot f}{F_s}ight)$$
+$$\text{Goertzel Coefficient: } \text{Coeff} = 2 \cos\left(\frac{2\pi \cdot f}{F_s}\right)$$
 
-At $F_s = 9,614	ext{ Hz}$:
-- **Symbol 0**: $700	ext{ Hz} ightarrow 	ext{Coeff}_0 = 1.79447$
-- **Symbol 1**: $1100	ext{ Hz} ightarrow 	ext{Coeff}_1 = 1.50482$
-- **Symbol 2**: $1700	ext{ Hz} ightarrow 	ext{Coeff}_2 = 0.88785$
+At $F_s = 9,614\text{ Hz}$:
+- **Symbol 0**: $700\text{ Hz} \rightarrow \text{Coeff}_0 = 1.79447$
+- **Symbol 1**: $1100\text{ Hz} \rightarrow \text{Coeff}_1 = 1.50482$
+- **Symbol 2**: $1700\text{ Hz} \rightarrow \text{Coeff}_2 = 0.88785$
 
 ### Measured Frequency Discrimination on Arduino Uno:
 
 | Input Audio Condition | Measured $S_0$ (700 Hz) | Measured $S_1$ (1100 Hz) | Measured $S_2$ (1700 Hz) | Peak-to-Peak ($V_{pp}$) | Demodulated State |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Silence / Idle Baseline** | 0.000 | 0.000 | 0.000 | **0 – 2 counts** ($< 10	ext{ mV}$) | `SYM: IDLE` |
-| **700 Hz Continuous Tone** | **`0.999`** | 0.001 | 0.000 | **128 – 130 counts** ($pprox 635	ext{ mV}$) | **`SYM: 0`** |
-| **1100 Hz Continuous Tone** | 0.001 | **`0.998`** | 0.000 | **128 – 129 counts** ($pprox 630	ext{ mV}$) | **`SYM: 1`** |
-| **1700 Hz Continuous Tone** | 0.000 | 0.000 | **`1.000`** | **128 counts** ($pprox 625	ext{ mV}$) | **`SYM: 2`** |
+| **Silence / Idle Baseline** | 0.000 | 0.000 | 0.000 | **0 – 2 counts** ($< 10\text{ mV}$) | `SYM: IDLE` |
+| **700 Hz Continuous Tone** | **`0.999`** | 0.001 | 0.000 | **128 – 130 counts** ($\approx 635\text{ mV}$) | **`SYM: 0`** |
+| **1100 Hz Continuous Tone** | 0.001 | **`0.998`** | 0.000 | **128 – 129 counts** ($\approx 630\text{ mV}$) | **`SYM: 1`** |
+| **1700 Hz Continuous Tone** | 0.000 | 0.000 | **`1.000`** | **128 counts** ($\approx 625\text{ mV}$) | **`SYM: 2`** |
 
 Adjacent tone crosstalk remained below **0.2%**, giving clean, unambiguous symbol decisions directly on the 8-bit MCU without analog filtering.
 
@@ -98,16 +98,16 @@ To compensate for Bluetooth audio transmission jitter and codec buffer ramping, 
       (Emit decoded symbol)
 ```
 
-- **Nominal Timing**: Tone duration = $180	ext{ ms}$, Gap duration = $140	ext{ ms}$ (Total symbol period = $320	ext{ ms}$).
-- **Evaluation Window**: $N = 160$ samples per block ($pprox 16.6	ext{ ms}$).
-- **Tone Confirmation**: Requires 2 consecutive active tone blocks ($pprox 33	ext{ ms}$) to reject transient audio clicks.
-- **Gap Confirmation**: Requires 2 consecutive silence blocks ($pprox 33	ext{ ms}$) to declare tone termination and emit the single majority-voted symbol.
+- **Nominal Timing**: Tone duration = $180\text{ ms}$, Gap duration = $140\text{ ms}$ (Total symbol period = $320\text{ ms}$).
+- **Evaluation Window**: $N = 160$ samples per block ($\approx 16.6\text{ ms}$).
+- **Tone Confirmation**: Requires 2 consecutive active tone blocks ($\approx 33\text{ ms}$) to reject transient audio clicks.
+- **Gap Confirmation**: Requires 2 consecutive silence blocks ($\approx 33\text{ ms}$) to declare tone termination and emit the single majority-voted symbol.
 
 ### Measured Sequence Recovery:
-- **Test Sequence 1**: Transmitted `[2, 0, 1, 2, 0]` $ightarrow$ **Recovered `[2, 0, 1, 2, 0]` (100% Match)**
-- **Test Sequence 2**: Transmitted `[0, 1, 2, 2, 0, 1, 1, 2, 0, 2]` $ightarrow$ **Recovered `[0, 1, 2, 2, 0, 1, 1, 2, 0, 2]` (100% Match)**
+- **Test Sequence 1**: Transmitted `[2, 0, 1, 2, 0]` $\rightarrow$ **Recovered `[2, 0, 1, 2, 0]` (100% Match)**
+- **Test Sequence 2**: Transmitted `[0, 1, 2, 2, 0, 1, 1, 2, 0, 2]` $\rightarrow$ **Recovered `[0, 1, 2, 2, 0, 1, 1, 2, 0, 2]` (100% Match)**
 
-Consecutive identical symbols (`2, 2` and `1, 1`) were cleanly separated across the intermediate $140	ext{ ms}$ gaps with zero symbol merging or missed events.
+Consecutive identical symbols (`2, 2` and `1, 1`) were cleanly separated across the intermediate $140\text{ ms}$ gaps with zero symbol merging or missed events.
 
 ---
 
@@ -178,8 +178,8 @@ A complete packet consists of:
 
 To ensure clear technical documentation, the following limitations must be noted:
 
-1. **Throughput**: At $320	ext{ ms}$ per symbol and 6 trits per byte, effective net data transfer is $pprox 3.2 - 4.5	ext{ bps}$. It is intended for short configuration payloads, triggers, and state commands, not for data streaming.
-2. **One-Way Channel**: The current setup operates as a downlink only (PC/Phone $ightarrow$ MCU). No uplink acoustic/electrical return path is implemented.
+1. **Throughput**: At $320\text{ ms}$ per symbol and 6 trits per byte, effective net data transfer is **$2.33 - 3.79\text{ bps}$** for $4 - 32\text{ B}$ payloads (**$4.17\text{ bps}$** asymptotic at $320\text{ ms/trit}$; see `README.md` Section 4). It is intended for short configuration payloads, triggers, and state commands, not for data streaming.
+2. **One-Way Channel**: The current setup operates as a downlink only (PC/Phone $\rightarrow$ MCU). No uplink acoustic/electrical return path is implemented.
 3. **Hardware Dependency**: While validated on standard realme Buds, acoustic roll-off and internal amplifier behavior may vary between different earbud models.
 4. **Scope of Applicability**: Validation on the Arduino Uno proves that the concept works on **many low-cost ADC-equipped MCUs with sufficient processing capability**, but does not imply that every microcontroller architecture is suitable without individual characterization.
 

@@ -61,4 +61,4 @@ This lab notebook chronologically records the key hardware discoveries, signal-p
 - **Experiment**: Tested symbol durations from $60\text{ ms}$ up to $200\text{ ms}$.
   - $T_{\text{sym}} < 80\text{ ms}$: High Packet Error Rate (PER $> 25\%$) due to codec ringing and ADC window misalignment.
   - $T_{\text{sym}} = 140\text{ ms}$ ($120\text{ ms}$ active $+ 20\text{ ms}$ guard): **$>95\%$ packet success rate** across multi-hour stress testing.
-  - Effective payload throughput: **$3.2 - 4.5\text{ bps}$** (net application data rate).
+  - Effective payload throughput: **$3.2 - 4.5\text{ bps}$** (net application data rate). [Correction: at T_sym = 140 ms, net in-frame throughput is 5.32–8.67 bps for 4–32 B payloads, 9.52 bps asymptotic; see README Section 4.]

@@ -37,8 +37,8 @@ The Arduino Uno (8-bit AVR ATmega328P @ 16 MHz) proves that:
 
 | Sketch Directory | Purpose | Description |
 | :--- | :--- | :--- |
-| [`tone_detector/`](tone_detector/tone_detector.ino) | Raw Tone Benchmark | Free-running ADC sampling, continuous $F_s$ measurement ($pprox 9,614	ext{ Hz}$), normalized power calculation ($S_0, S_1, S_2$), and instantaneous symbol classification. |
-| [`symbol_sync/`](symbol_sync/symbol_sync.ino) | Symbol Timing Sync | Three-state (`IDLE` $\leftrightarrow$ `TONE` $\leftrightarrow$ `GAP`) symbol timing synchronizer for $180	ext{ ms}$ tone / $140	ext{ ms}$ gap symbol streams. |
+| [`tone_detector/`](tone_detector/tone_detector.ino) | Raw Tone Benchmark | Free-running ADC sampling, continuous $F_s$ measurement ($\approx 9,614\text{ Hz}$), normalized power calculation ($S_0, S_1, S_2$), and instantaneous symbol classification. |
+| [`symbol_sync/`](symbol_sync/symbol_sync.ino) | Symbol Timing Sync | Three-state (`IDLE` $\leftrightarrow$ `TONE` $\leftrightarrow$ `GAP`) symbol timing synchronizer for $180\text{ ms}$ tone / $140\text{ ms}$ gap symbol streams. |
 | [`packet_receiver/`](packet_receiver/packet_receiver.ino) | **Complete Packet Modem** | Full production receiver with preamble sync (`[2,0,1,0,1,2]`), length parsing, 6-trit/byte decoding, CRC-8-CCITT verification, and end-marker validation. |
 
 ---
@@ -57,13 +57,13 @@ The Arduino Uno (8-bit AVR ATmega328P @ 16 MHz) proves that:
 
 - **ADC Sampling Rate ($F_s$)**: Measured at **`9,614 Hz`** (~104 µs per sample, ADC prescaler = 128).
 - **Signal-to-Noise Ratio**:
-  - Idle noise floor: $V_{pp} \le 2$ counts ($< 10	ext{ mV}$).
-  - Active tone amplitude: $V_{pp} pprox 129$ counts ($pprox 630	ext{ mV}$ peak-to-peak centered at $\sim 615	ext{ mV}$ DC bias).
+  - Idle noise floor: $V_{pp} \le 2$ counts ($< 10\text{ mV}$).
+  - Active tone amplitude: $V_{pp} \approx 129$ counts ($\approx 630\text{ mV}$ peak-to-peak centered at $\sim 615\text{ mV}$ DC bias).
 - **Packet Validation (4/4 test suite)**:
-  - `HELLO` $ightarrow$ `CRC=OK` (PASS)
-  - `PING` $ightarrow$ `CRC=OK` (PASS)
-  - `STATUS?` $ightarrow$ `CRC=OK` (PASS)
-  - `RELAY=1` $ightarrow$ `CRC=OK` (PASS)
+  - `HELLO` $\rightarrow$ `CRC=OK` (PASS)
+  - `PING` $\rightarrow$ `CRC=OK` (PASS)
+  - `STATUS?` $\rightarrow$ `CRC=OK` (PASS)
+  - `RELAY=1` $\rightarrow$ `CRC=OK` (PASS)
   - **Packet Loss**: `0%`
   - **CRC Error Rate**: `0%`
   - **False Packet Triggers**: `0`

@@ -1,0 +1,22 @@
+{
+  "title": "TWS-A2DP-Modem: Repurposing Discarded TWS Earbuds as Bluetooth A2DP Data Front-Ends",
+  "upload_type": "software",
+  "description": "One-way Bluetooth A2DP 3-FSK wireless data receiver for radio-less microcontrollers, repurposing discarded TWS earbuds as analog audio data front-ends.",
+  "creators": [
+    {
+      "name": "Jaiswal, Ishant",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-4505-3263"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "bluetooth-a2dp",
+    "sbc-codec",
+    "3-fsk",
+    "goertzel",
+    "embedded-dsp",
+    "e-waste-upcycling",
+    "open-hardware"
+  ]
+}

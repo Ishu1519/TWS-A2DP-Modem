@@ -216,7 +216,7 @@ def test_spectral_orthogonality():
 
 def test_benchmark_metrics():
     print("\n[TEST 5/5] Checking Protocol Timing & Data Rate Metrics...")
-    # 1 byte = 6 trits * (120ms + 20ms) = 0.84s per byte -> ~9.5 baud (trits/sec) -> ~4.2 bps payload rate
+    # 1 byte = 6 trits * (120ms + 20ms) = 0.84s per byte -> ~7.14 baud (trits/sec) -> ~9.52 bps asymptotic payload rate (8.0 / 0.84)
     trit_time = SYMBOL_DURATION_S + GUARD_DURATION_S
     byte_time = 6 * trit_time
     effective_bps = 8.0 / byte_time

@@ -27,7 +27,8 @@ The modem uses **Ternary Frequency-Shift Keying (3-FSK)** with sparse tone alloc
 - **Active Symbol Duration ($T_{\text{active}}$)**: $120\text{ ms}$
 - **Guard Interval ($T_{\text{guard}}$)**: $20\text{ ms}$
 - **Total Symbol Interval ($T_{\text{sym}}$)**: $140\text{ ms}$ ($\approx 7.14\text{ baud}$)
-- **Carrier Preamble Lead-In**: $300\text{ ms} - 500\text{ ms}$ of continuous $1700\text{ Hz}$ (prevents A2DP buffer underrun and power-down modes).
+- **Carrier Preamble Lead-In**: $300\text{ ms} - 500\text{ ms}$ of continuous $1700\text{ Hz}$ (prevents A2DP buffer underrun and power-down modes). Note: `pc/audio_modem.py` (`synthesize_audio`) defaults to `0.4 s` lead / `0.2 s` trail carrier, whereas `pc/modem_tx.py` uses `0.5 s` lead / `0.25 s` trail (`continuous_carrier=True`).
+- **ESP32 Reference Sampling Drift**: `firmware/include/fsk_config.h` computes Goertzel coefficients for `SAMPLING_RATE_HZ = 5800.0f`, while `firmware/src/main.cpp` paces sampling at `172 us` ($\approx 5814\text{ Hz}$), giving an 812-sample symbol slot of $\approx 139.66\text{ ms}$ ($\approx 0.24\%$ nominal drift from $140\text{ ms}$).
 
 ---
 
@@ -73,7 +74,7 @@ A complete transmission frame consists of 5 distinct sections:
    - Fixed sequence: `[Symbol 2, Symbol 0, Symbol 1, Symbol 0, Symbol 1, Symbol 2]`.
    - Used by the receiver to acquire symbol clock synchronization and frame boundary.
 2. **Length Field (6 symbols = 1 byte)**:
-   - Encodes unsigned payload length $1 \le L \le 64$.
+   - Encodes unsigned payload length (`MAX_PAYLOAD_SIZE` is **32 bytes** on Arduino Uno due to SRAM constraints, and **64 bytes** on the ESP32 reference firmware and PC host).
 3. **Payload Field ($6 \times L$ symbols)**:
    - Arbitrary ASCII commands (e.g. `HELLO`, `PING`, `STATUS?`, `RELAY=1`, `MOTOR=120`) or raw binary data.
 4. **CRC-8 Integrity Field (6 symbols = 1 byte)**:
@@ -95,5 +96,5 @@ A complete transmission frame consists of 5 distinct sections:
   - Payload: $5 \times 6 \times 140\text{ ms} = 4.20\text{ s}$
   - CRC-8: $6 \times 140\text{ ms} = 0.84\text{ s}$
   - End Marker: $1 \times 140\text{ ms} = 0.14\text{ s}$
-  - Carrier buffer: $\approx 0.50\text{ s}$
-  - **Total**: $\approx 7.36\text{ seconds}$ (yielding $\approx 4.35\text{ bps}$ net payload throughput including framing overhead).
+  - Carrier lead (`pc/modem_tx.py`): $0.50\text{ s}$ (excludes optional $0.25\text{ s}$ trail)
+  - **Total (bare frame)**: **$6.86\text{ seconds}$** ($\approx 5.83\text{ bps}$ net payload throughput); **with $0.50\text{ s}$ carrier lead**: **$7.36\text{ seconds}$** ($\approx 5.43\text{ bps}$).
