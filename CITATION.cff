@@ -9,7 +9,7 @@ authors:
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/Ishu1519/TWS-A2DP-Modem"
 license: MIT
-version: "0.9.0-pre" # Bump to "1.0.0" at release once benchmark CSVs are added
+version: "1.0.0"
 date-released: "2026-12-22"
 keywords:
   - bluetooth-a2dp

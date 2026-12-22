@@ -1,0 +1,337 @@
+{
+  "bench_photos": {
+    "arduino_uno_setup.jpg": {
+      "src": "docs\\images\\arduino_uno_setup.jpg",
+      "bytes": 169799
+    },
+    "esp32_reference_setup.jpg": {
+      "src": "docs\\images\\esp32_reference_setup.jpg",
+      "bytes": 241875
+    }
+  },
+  "throughput": {
+    "asymptotic_uno_bps": 4.1667,
+    "asymptotic_esp32_bps": 9.5238,
+    "payload_table": {
+      "4": {
+        "trits": 43,
+        "uno_time_s": 13.76,
+        "uno_bps": 2.33,
+        "esp32_time_s": 6.02,
+        "esp32_bps": 5.32,
+        "uno_tx_time_s": 14.51,
+        "uno_tx_bps": 2.21,
+        "esp32_tx_time_s": 6.77,
+        "esp32_tx_bps": 4.73
+      },
+      "5": {
+        "trits": 49,
+        "uno_time_s": 15.68,
+        "uno_bps": 2.55,
+        "esp32_time_s": 6.86,
+        "esp32_bps": 5.83,
+        "uno_tx_time_s": 16.43,
+        "uno_tx_bps": 2.43,
+        "esp32_tx_time_s": 7.61,
+        "esp32_tx_bps": 5.26
+      },
+      "7": {
+        "trits": 61,
+        "uno_time_s": 19.52,
+        "uno_bps": 2.87,
+        "esp32_time_s": 8.54,
+        "esp32_bps": 6.56,
+        "uno_tx_time_s": 20.27,
+        "uno_tx_bps": 2.76,
+        "esp32_tx_time_s": 9.29,
+        "esp32_tx_bps": 6.03
+      },
+      "16": {
+        "trits": 115,
+        "uno_time_s": 36.8,
+        "uno_bps": 3.48,
+        "esp32_time_s": 16.1,
+        "esp32_bps": 7.95,
+        "uno_tx_time_s": 37.55,
+        "uno_tx_bps": 3.41,
+        "esp32_tx_time_s": 16.85,
+        "esp32_tx_bps": 7.6
+      },
+      "32": {
+        "trits": 211,
+        "uno_time_s": 67.52,
+        "uno_bps": 3.79,
+        "esp32_time_s": 29.54,
+        "esp32_bps": 8.67,
+        "uno_tx_time_s": 68.27,
+        "uno_tx_bps": 3.75,
+        "esp32_tx_time_s": 30.29,
+        "esp32_tx_bps": 8.45
+      }
+    }
+  },
+  "aliasing_and_clipping": {
+    "sbc_subband0_hz": 2756.25,
+    "esp32_fs_nominal_hz": 5800.0,
+    "esp32_fs_actual_hz": 5814.0,
+    "esp32_goertzel_bins": [
+      31,
+      49,
+      75
+    ],
+    "esp32_goertzel_coeffs": [
+      1.44849,
+      0.71979,
+      -0.53343
+    ],
+    "uno_fs_actual_hz": 9614.0,
+    "uno_goertzel_coeffs": [
+      1.79447,
+      1.50482,
+      0.88785
+    ],
+    "esp32_alias_2x1700_hz": 2414.0,
+    "esp32_alias_3x1700_hz": 714.0,
+    "esp32_alias_3x1700_offset_from_700_hz": 14.0,
+    "uno_alias_3x1700_hz": 4514.0,
+    "uno_alias_4x1700_hz": 2814.0,
+    "uno_alias_5x1700_hz": 1114.0,
+    "uno_alias_5x1700_offset_from_1100_hz": 14.0,
+    "square_wave_3rd_harmonic_db": -9.54,
+    "square_wave_5th_harmonic_db": -13.98,
+    "esp32_gate_ratio": 2.2,
+    "esp32_gate_db": 3.42,
+    "esp32_sim_at_5814hz_n256": {
+      "powers_sine": [
+        0.42435307900288455,
+        0.8462675191137495,
+        15211.275137281034
+      ],
+      "powers_clipped": [
+        1337.1698977167516,
+        22.960010592462822,
+        24458.006077461207
+      ],
+      "rel_db_sine": [
+        -45.54,
+        -42.55,
+        0.0
+      ],
+      "rel_db_clipped": [
+        -12.62,
+        -30.27,
+        0.0
+      ],
+      "dominance_ratio_sine": 17974.55,
+      "dominance_ratio_clipped": 18.29,
+      "dominance_db_sine": 42.55,
+      "dominance_db_clipped": 12.62,
+      "dominance_loss_db": 29.92,
+      "dominant_non_target_idx_clipped": 0
+    },
+    "esp32_sim_at_5800hz_n256": {
+      "powers_sine": [
+        0.014825206215263082,
+        0.03356273686169802,
+        16320.788502177507
+      ],
+      "powers_clipped": [
+        2888.959656546458,
+        102.25782960987989,
+        26498.121915629366
+      ],
+      "rel_db_sine": [
+        -60.42,
+        -56.87,
+        0.0
+      ],
+      "rel_db_clipped": [
+        -9.62,
+        -24.14,
+        0.0
+      ],
+      "dominance_ratio_sine": 486277.04,
+      "dominance_ratio_clipped": 9.17,
+      "dominance_db_sine": 56.87,
+      "dominance_db_clipped": 9.62,
+      "dominance_loss_db": 47.24,
+      "dominant_non_target_idx_clipped": 0
+    },
+    "uno_sim_at_9614hz_n160": {
+      "powers_sine": [
+        2.2541554458431623,
+        0.5203052803074821,
+        6334.893081688308
+      ],
+      "powers_clipped": [
+        14.074330544536096,
+        301.9164760449467,
+        10319.023348994639
+      ],
+      "rel_db_sine": [
+        -34.49,
+        -40.85,
+        0.0
+      ],
+      "rel_db_clipped": [
+        -28.65,
+        -15.34,
+        0.0
+      ],
+      "dominance_ratio_sine": 2810.32,
+      "dominance_ratio_clipped": 34.18,
+      "dominance_db_sine": 34.49,
+      "dominance_db_clipped": 15.34,
+      "dominance_loss_db": 19.15,
+      "dominant_non_target_idx_clipped": 1
+    },
+    "esp32_clipped_min_dominance_db_over_phase": 11.9,
+    "uno_clipped_min_dominance_db_over_phase": 14.03
+  },
+  "recommended_afe": {
+    "c_ac_uf": 1.0,
+    "r_s_ohm": 4700.0,
+    "c_lp_nf": 22.0,
+    "i_clamp_4v2_ideal_ma": 0.894,
+    "i_clamp_4v2_vd03_ma": 0.83,
+    "uno": {
+      "r1_kohm": 15.0,
+      "r2_kohm": 15.0,
+      "rb_kohm": 7.5,
+      "r_eq_kohm": 2.889,
+      "v_bias_v": 2.5,
+      "fc_hp_hz": 13.05,
+      "fc_lp_hz": 2503.8,
+      "fc_lp_100nf_hz": 550.8,
+      "response_22nf": {
+        "700Hz": {
+          "abs_db": -4.62,
+          "rel_700hz_db": 0.0
+        },
+        "1100Hz": {
+          "abs_db": -5.05,
+          "rel_700hz_db": -0.43
+        },
+        "1700Hz": {
+          "abs_db": -5.92,
+          "rel_700hz_db": -1.3
+        },
+        "5100Hz": {
+          "abs_db": -11.36,
+          "rel_700hz_db": -6.74
+        },
+        "8500Hz": {
+          "abs_db": -15.21,
+          "rel_700hz_db": -10.59
+        },
+        "250000Hz": {
+          "abs_db": -44.21,
+          "rel_700hz_db": -39.59
+        },
+        "1000000Hz": {
+          "abs_db": -56.25,
+          "rel_700hz_db": -51.63
+        }
+      }
+    },
+    "esp32": {
+      "r1_kohm": 22.0,
+      "r2_kohm": 15.0,
+      "rb_kohm": 8.919,
+      "r_eq_kohm": 3.078,
+      "v_bias_v": 1.338,
+      "fc_hp_hz": 11.69,
+      "fc_lp_hz": 2350.3,
+      "fc_lp_100nf_hz": 517.1,
+      "response_22nf": {
+        "700Hz": {
+          "abs_db": -4.12,
+          "rel_700hz_db": 0.0
+        },
+        "1100Hz": {
+          "abs_db": -4.6,
+          "rel_700hz_db": -0.48
+        },
+        "1700Hz": {
+          "abs_db": -5.56,
+          "rel_700hz_db": -1.44
+        },
+        "5100Hz": {
+          "abs_db": -11.26,
+          "rel_700hz_db": -7.13
+        },
+        "8500Hz": {
+          "abs_db": -15.17,
+          "rel_700hz_db": -11.05
+        },
+        "250000Hz": {
+          "abs_db": -44.21,
+          "rel_700hz_db": -40.09
+        },
+        "1000000Hz": {
+          "abs_db": -56.25,
+          "rel_700hz_db": -52.13
+        }
+      },
+      "response_100nf": {
+        "700Hz": {
+          "abs_db": -8.33,
+          "rel_700hz_db": 0.0
+        },
+        "1100Hz": {
+          "abs_db": -11.17,
+          "rel_700hz_db": -2.84
+        },
+        "1700Hz": {
+          "abs_db": -14.43,
+          "rel_700hz_db": -6.1
+        },
+        "5100Hz": {
+          "abs_db": -23.61,
+          "rel_700hz_db": -15.27
+        },
+        "8500Hz": {
+          "abs_db": -28.01,
+          "rel_700hz_db": -19.68
+        },
+        "250000Hz": {
+          "abs_db": -57.36,
+          "rel_700hz_db": -49.03
+        },
+        "1000000Hz": {
+          "abs_db": -69.41,
+          "rel_700hz_db": -61.07
+        }
+      }
+    }
+  },
+  "confidence_intervals": {
+    "cp_4_4_scipy": [
+      0.3976,
+      1.0
+    ],
+    "cp_4_4_bisection": [
+      0.3976,
+      1.0
+    ],
+    "cp_200_200": [
+      0.9817,
+      1.0
+    ],
+    "cp_500_500": [
+      0.9926,
+      1.0
+    ],
+    "cp_190_200": [
+      0.91,
+      0.9758
+    ],
+    "cp_475_500": [
+      0.9271,
+      0.9674
+    ],
+    "poisson_0_events_95_upper_count": 2.9957,
+    "poisson_0_fp_10min_per_hr": 17.97,
+    "poisson_0_fp_4hr_per_hr": 0.75
+  }
+}
